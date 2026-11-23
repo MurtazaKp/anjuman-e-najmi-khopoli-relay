@@ -1,7 +1,7 @@
 /**
  * Anjuman E Najmi Khopoli — Google Apps Script for Google Sheets Live Data Sync
- * Headers on Row 4 (A4:I4), Data rows fill starting at Row 5 (A5:I5)
- * Columns: ITS ID, Name, Status, Gender, Mobile Number, Mauze, Transportation, Niyaz Jaman, Niyaz Contribution
+ * Headers on Row 4 (A4:J4), Data rows fill starting at Row 5 (A5:J5)
+ * Columns: ITS, Name, Status, Gender, Phone No, Mauze, Mode of Transportation, Will Have Niyaz, Thaal, Niyaz Contribution (₹)
  */
 
 function doGet(e) {
@@ -29,7 +29,7 @@ function doPost(e) {
     if (data.action === "FULL_SYNC") {
       sheet.clearContents();
       if (data.rows && data.rows.length > 0) {
-        var maxCols = 9;
+        var maxCols = 10;
         for (var i = 0; i < data.rows.length; i++) {
           if (data.rows[i] && data.rows[i].length > maxCols) {
             maxCols = data.rows[i].length;
@@ -102,7 +102,7 @@ function doPost(e) {
     if (sheet.getLastRow() === 0) {
       sheet.getRange(1, 1, 1, 1).setValue("KHOPOLI RELAY CENTRE");
       sheet.getRange(2, 1, 1, 1).setValue(eventName);
-      sheet.getRange(4, 1, 1, 9).setValues([[
+      sheet.getRange(4, 1, 1, 10).setValues([[
         "ITS",
         "Name",
         "Status",
@@ -111,9 +111,10 @@ function doPost(e) {
         "Mauze",
         "Mode of Transportation",
         "Will Have Niyaz",
-        "Niyaz Contribution"
+        "Thaal",
+        "Niyaz Contribution (₹)"
       ]]);
-      sheet.getRange(4, 1, 1, 9).setFontWeight("bold");
+      sheet.getRange(4, 1, 1, 10).setFontWeight("bold");
     }
 
     // 3. Single Family Append Action (with Duplicate ITS check)
@@ -138,11 +139,24 @@ function doPost(e) {
       family.members.forEach(function(m, idx) {
         var cleanIts = String(m.itsId).replace(/\.0+$/, "").trim();
         if (cleanIts && !existingItsSet[cleanIts]) {
-          var contribVal = idx === 0 ? (family.niyazContribution || "—") : "—";
-          if (contribVal !== "—" && contribVal !== "Je Imkaan Thase") {
-            var rawNumeric = String(contribVal).replace(/,/g, "").trim();
-            if (rawNumeric && !isNaN(rawNumeric)) {
-              contribVal = Number(rawNumeric);
+          var thaalVal = "—";
+          var contribVal = "—";
+          if (idx === 0 && family.niyazContribution) {
+            var raw = family.niyazContribution;
+            if (raw === "Je Imkaan Thase") {
+              thaalVal = "Je Imkaan Thase";
+              contribVal = "Je Imkaan Thase";
+            } else {
+              var rawNumeric = String(raw).replace(/,/g, "").trim();
+              var num = Number(rawNumeric);
+              if (!isNaN(num) && num > 0) {
+                var count = num / 1200;
+                thaalVal = (count % 1 === 0 ? count : count.toFixed(1)) + " Thaal";
+                contribVal = num;
+              } else {
+                thaalVal = raw;
+                contribVal = raw;
+              }
             }
           }
 
@@ -159,6 +173,7 @@ function doPost(e) {
             family.mauze || "—",
             family.transportMode || "—",
             family.niyazJaman || "—",
+            thaalVal,
             contribVal
           ]);
           existingItsSet[cleanIts] = true;
@@ -166,7 +181,7 @@ function doPost(e) {
       });
 
       if (rowsToAdd.length > 0) {
-        sheet.getRange(nextRow, 1, rowsToAdd.length, 9).setValues(rowsToAdd);
+        sheet.getRange(nextRow, 1, rowsToAdd.length, 10).setValues(rowsToAdd);
       }
     }
 

@@ -26,32 +26,32 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 navy-header text-white shadow-lg border-b-2 border-gold-600">
-      <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div className="max-w-4xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex items-center justify-between gap-2">
         {/* Brand Logo */}
         <Link
           href="/"
           onClick={closeMobileMenu}
-          className="flex items-center gap-3 font-bold text-lg tracking-wide hover:opacity-95"
+          className="flex items-center gap-2 sm:gap-3 font-bold hover:opacity-95 min-w-0"
         >
-          <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-gold-400 shadow-md bg-gold-600 shrink-0">
+          <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden border-2 border-gold-400 shadow-md bg-gold-600 shrink-0">
             <img
               src="/logo.jpg"
               alt="Anjuman E Najmi Khopoli"
               className="w-full h-full object-cover object-center"
             />
           </div>
-          <div className="flex flex-col">
-            <span className="text-base sm:text-lg font-black tracking-wide text-white leading-tight">
+          <div className="flex flex-col min-w-0">
+            <span className="text-[13px] sm:text-base md:text-lg font-black tracking-tight sm:tracking-wide text-white leading-tight truncate">
               Anjuman E Najmi Khopoli
             </span>
-            <span className="text-[10px] text-amber-200 font-bold tracking-wider uppercase">
+            <span className="text-[9px] sm:text-[10px] text-amber-200 font-bold tracking-wider uppercase truncate">
               Zikrah Waaz Majlis 1448H
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-2 text-xs sm:text-sm font-bold">
+        <nav className="hidden md:flex items-center gap-2 text-xs sm:text-sm font-bold shrink-0">
           <Link
             href="/"
             className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 ${
@@ -81,15 +81,26 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        {/* Mobile Hamburger */}
-        <button
-          onClick={toggleMobileMenu}
-          type="button"
-          aria-label="Toggle navigation menu"
-          className="md:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-gold-600/50 transition"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6 text-amber-300" /> : <Menu className="w-6 h-6 text-gold-400" />}
-        </button>
+        {/* Mobile Actions: Compact Register Button + Hamburger Menu */}
+        <div className="flex md:hidden items-center gap-1.5 shrink-0">
+          <Link
+            href="/register"
+            onClick={closeMobileMenu}
+            className="px-2.5 py-1 rounded-lg bg-gold-600 hover:bg-gold-700 text-white font-black text-[11px] transition flex items-center gap-1 shadow-md border border-gold-400/40 whitespace-nowrap"
+          >
+            <Calendar className="w-3 h-3 shrink-0" />
+            <span>Register</span>
+          </Link>
+
+          <button
+            onClick={toggleMobileMenu}
+            type="button"
+            aria-label="Toggle navigation menu"
+            className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-gold-600/50 transition shrink-0"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4 text-amber-300" /> : <Menu className="w-4 h-4 text-gold-400" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}

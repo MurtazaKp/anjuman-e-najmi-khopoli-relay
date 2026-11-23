@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { QrCode, PhoneCall, Copy, Check, MessageCircle } from "lucide-react";
+import { QrCode, PhoneCall, Copy, Check, MessageCircle, FileText } from "lucide-react";
 
 interface DigitalQrCardProps {
   imageSrc?: string;
@@ -23,19 +23,19 @@ export default function DigitalQrCard({ imageSrc = "/Qr.jpg" }: DigitalQrCardPro
   };
 
   return (
-    <div className="bg-white rounded-3xl p-6 border-2 border-gold-600 shadow-xl space-y-4 text-center relative overflow-hidden w-full">
+    <div className="bg-white rounded-3xl p-4 sm:p-6 border-2 border-gold-600 shadow-xl space-y-4 text-center relative overflow-hidden w-full">
       {/* Header */}
-      <div className="navy-header -mx-6 -mt-6 p-4 text-white flex items-center justify-between border-b-2 border-gold-600 shadow-sm">
-        <div className="flex items-center gap-2 font-black text-base">
-          <QrCode className="w-5 h-5 text-gold-400" />
+      <div className="navy-header -mx-4 sm:-mx-6 -mt-4 sm:-mt-6 p-4 text-white flex items-center justify-between border-b-2 border-gold-600 shadow-sm">
+        <div className="flex items-center gap-2 font-black text-sm sm:text-base">
+          <QrCode className="w-5 h-5 text-gold-400 shrink-0" />
           <span>Niyaz e Hussain Payment QR Code</span>
         </div>
-        <span className="px-3 py-1 bg-gold-600 text-white rounded-full text-[10px] font-black uppercase tracking-wider shadow">
+        <span className="px-2.5 py-1 bg-gold-600 text-white rounded-full text-[10px] font-black uppercase tracking-wider shadow shrink-0">
           Payment QR
         </span>
       </div>
 
-      <p className="font-black text-sm text-gold-700 leading-snug">
+      <p className="font-bold text-xs sm:text-sm text-gold-800 leading-snug">
         Aa QR code si aap Niyaz e Hussain ma raqam ada kari sako cho.
       </p>
 
@@ -70,32 +70,78 @@ export default function DigitalQrCard({ imageSrc = "/Qr.jpg" }: DigitalQrCardPro
         >
           {copied ? (
             <>
-              <Check className="w-4 h-4 text-white" />
+              <Check className="w-4 h-4 text-white shrink-0" />
               <span>UPI ID Copied!</span>
             </>
           ) : (
             <>
-              <Copy className="w-4 h-4 text-white" />
+              <Copy className="w-4 h-4 text-white shrink-0" />
               <span>Copy UPI ID</span>
             </>
           )}
         </button>
       </div>
 
-      {/* Payment Instructions Below QR */}
-      <div className="p-4 rounded-2xl bg-cream-100 border border-cream-300 text-xs text-navy-950 text-left space-y-2 font-bold shadow-sm">
-        <p className="text-navy-950 font-black">
-          📝 Cover per Aapnu <strong>NAME</strong> ane <strong>ITS number</strong> Likhwu.
-        </p>
-        <p className="text-slate-800 font-semibold leading-relaxed">
-          📸 Payment kidha baad, payment nu screenshot aa number par send karye: <strong className="text-navy-950 font-black text-sm">9823563647 (Hozefa Bhai Timbawala)</strong>
-        </p>
-        <div className="pt-2 border-t border-cream-200 flex flex-wrap items-center justify-between gap-1 text-slate-700 font-semibold">
-          <div className="flex items-center gap-1.5 text-navy-950 font-bold">
-            <PhoneCall className="w-4 h-4 text-gold-600 shrink-0" />
-            <span>For Online Assistance: <strong>+91 98235 63647</strong></span>
+      {/* Organized Payment Guidelines & Contact */}
+      <div className="space-y-2.5 text-left text-xs">
+        {/* Step 1: Cash Envelope / Cover */}
+        <div className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-cream-100/90 border border-cream-300">
+          <div className="p-1.5 rounded-xl bg-gold-200 text-gold-900 shrink-0 mt-0.5">
+            <FileText className="w-4 h-4 text-navy-900" />
           </div>
-          <span className="text-slate-500 font-bold text-[11px]">(Huzefa bhai - Jamaat Member)</span>
+          <div>
+            <span className="font-black text-navy-950 text-xs sm:text-sm block">Cash Cover / Envelope</span>
+            <p className="text-slate-700 font-semibold text-[11px] sm:text-xs leading-relaxed mt-0.5">
+              Cover per Aapnu <strong>NAME</strong> ane <strong>ITS number</strong> zaroor likhwu.
+            </p>
+          </div>
+        </div>
+
+        {/* Step 2: WhatsApp Screenshot & Assistance */}
+        <div className="p-3.5 rounded-2xl bg-cream-100/90 border border-cream-300 space-y-3">
+          <div className="flex items-start gap-2.5">
+            <div className="p-1.5 rounded-xl bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
+              <MessageCircle className="w-4 h-4 text-emerald-700" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <span className="font-black text-navy-950 text-xs sm:text-sm block">Payment Screenshot & Assistance</span>
+              <p className="text-slate-700 font-semibold text-[11px] sm:text-xs leading-relaxed mt-0.5">
+                Payment kidha baad payment nu screenshot aa number par WhatsApp karye:
+              </p>
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-2xl bg-white border border-cream-300 shadow-sm space-y-3">
+            <div className="space-y-0.5">
+              <div className="flex items-center justify-between">
+                <span className="font-black text-navy-950 text-sm">Hozefa Bhai Timbawala</span>
+                <span className="text-[11px] font-bold text-slate-500">Jamaat Member</span>
+              </div>
+              <p className="text-xs font-semibold text-slate-600">
+                Contact: <strong className="font-mono font-black text-navy-950">+91 98235 63647</strong>
+              </p>
+            </div>
+
+            {/* Stacked Vertical Action Buttons */}
+            <div className="flex flex-col gap-2 pt-1">
+              <a
+                href="https://wa.me/919823563647?text=Afzalus%20Salaam%2C%20here%20is%20my%20Niyaz%20payment%20screenshot"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full h-11 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-[0.98]"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                <span>Send Screenshot on WhatsApp</span>
+              </a>
+              <a
+                href="tel:+919823563647"
+                className="w-full h-10 px-4 rounded-xl bg-cream-100 hover:bg-cream-200 text-navy-950 font-bold text-xs flex items-center justify-center gap-2 border border-cream-300 transition active:scale-[0.98]"
+              >
+                <PhoneCall className="w-4 h-4 text-navy-900 shrink-0" />
+                <span>Call +91 98235 63647</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>

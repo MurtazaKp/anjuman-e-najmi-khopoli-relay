@@ -20,13 +20,34 @@ export interface FormattedFamilyGroup {
   members: FormattedMemberRow[];
 }
 
+export function formatThaalDisplay(contribution: string | undefined): { thaal: string; amount: any } {
+  if (!contribution || contribution === "—") {
+    return { thaal: "—", amount: "—" };
+  }
+  if (contribution === "Je Imkaan Thase") {
+    return { thaal: "Je Imkaan Thase", amount: "Je Imkaan Thase" };
+  }
+  const num = Number(String(contribution).replace(/,/g, "").trim());
+  if (isNaN(num) || num <= 0) {
+    return { thaal: contribution, amount: contribution };
+  }
+  const thaalCount = num / 1200;
+  const thaalLabel = Number.isInteger(thaalCount)
+    ? `${thaalCount} Thaal`
+    : `${thaalCount.toFixed(1)} Thaal`;
+  return {
+    thaal: thaalLabel,
+    amount: num,
+  };
+}
+
 export function buildFormattedSheetRows(eventName: string, familyGroups: FormattedFamilyGroup[]): any[][] {
-  const NUM_COLS = 9;
+  const NUM_COLS = 10;
   const rows: any[][] = [];
 
-  rows.push(["KHOPOLI RELAY CENTRE", "", "", "", "", "", "", "", ""]);
-  rows.push([eventName, "", "", "", "", "", "", "", ""]);
-  rows.push(["", "", "", "", "", "", "", "", ""]);
+  rows.push(["KHOPOLI RELAY CENTRE", "", "", "", "", "", "", "", "", ""]);
+  rows.push([eventName, "", "", "", "", "", "", "", "", ""]);
+  rows.push(["", "", "", "", "", "", "", "", "", ""]);
 
   rows.push([
     "ITS",
@@ -37,7 +58,8 @@ export function buildFormattedSheetRows(eventName: string, familyGroups: Formatt
     "Mauze",
     "Mode of Transportation",
     "Will Have Niyaz",
-    "Niyaz Contribution"
+    "Thaal",
+    "Niyaz Contribution (₹)"
   ]);
 
   const seenItsSet = new Set<string>();
@@ -50,10 +72,13 @@ export function buildFormattedSheetRows(eventName: string, familyGroups: Formatt
       }
       if (cleanIts) seenItsSet.add(cleanIts);
 
-      let contribVal: any = memberIdx === 0 ? family.niyazContribution || "—" : "—";
-      if (contribVal !== "—" && contribVal !== "Je Imkaan Thase") {
-        const num = Number(String(contribVal).replace(/,/g, "").trim());
-        if (!isNaN(num)) contribVal = num;
+      let thaalVal: any = "—";
+      let contribVal: any = "—";
+
+      if (memberIdx === 0 && family.niyazContribution) {
+        const parsed = formatThaalDisplay(family.niyazContribution);
+        thaalVal = parsed.thaal;
+        contribVal = parsed.amount;
       }
 
       const genderDisplay = member.type === "Child" || member.gender === "Child" || member.gender === "Gair Baligh"
@@ -69,6 +94,7 @@ export function buildFormattedSheetRows(eventName: string, familyGroups: Formatt
         family.mauze || "—",
         family.transportMode || "—",
         family.niyazJaman || "—",
+        thaalVal,
         contribVal
       ]);
     });
@@ -86,15 +112,16 @@ export function generateExcelBuffer(eventName: string, familyGroups: FormattedFa
   const worksheet = XLSX.utils.aoa_to_sheet(rows);
 
   worksheet['!cols'] = [
-    { wch: 14 },
-    { wch: 26 },
-    { wch: 18 },
-    { wch: 16 },
-    { wch: 16 },
-    { wch: 16 },
-    { wch: 16 },
-    { wch: 20 },
-    { wch: 20 }
+    { wch: 14 }, // ITS
+    { wch: 26 }, // Name
+    { wch: 18 }, // Status
+    { wch: 16 }, // Gender
+    { wch: 16 }, // Phone No
+    { wch: 16 }, // Mauze
+    { wch: 18 }, // Mode of Transportation
+    { wch: 18 }, // Will Have Niyaz
+    { wch: 16 }, // Thaal
+    { wch: 22 }  // Niyaz Contribution (₹)
   ];
 
   const workbook = XLSX.utils.book_new();
@@ -111,7 +138,7 @@ export function generateCSVString(eventName: string, familyGroups: FormattedFami
 /**
  * Live bulk sync to Google Sheets Webhook (Clears duplicates and rewrites formatted sheet)
  */
-const FALLBACK_GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby-hVuY1hN3YoSUlIJSUDvO5efHzMd0GRmanWtwiPyJn13hcIr9IU3nfkjFC_tDkbXo/exec";
+const FALLBACK_GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzj-KfHqSIIAkBrwYqRrh3GeA5qjqc9Kox8fKokIFqjeFzJkjez-dff53gH8A4DBAeR/exec";
 
 export function getGoogleSheetWebhookUrl(): string {
   const url = process.env.GOOGLE_SHEET_WEBHOOK_URL;

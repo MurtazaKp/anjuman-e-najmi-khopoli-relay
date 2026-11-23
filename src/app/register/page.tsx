@@ -12,6 +12,7 @@ import {
   AlertTriangle,
   ArrowRight,
   ChevronLeft,
+  ChevronDown,
   MapPin,
   Car,
   Utensils,
@@ -46,6 +47,25 @@ const parseGenderType = (val: string): { gender: "Male" | "Female"; type: "Adult
   if (val === "Gair Baligh") return { gender: "Male", type: "Child" };
   return { gender: "Male", type: "Adult" };
 };
+
+export const THAAL_OPTIONS = [
+  { thaal: 200, amount: 240000, label: "200 Thaal", sub: "₹2,40,000 (2.4L)", isAraz: true },
+  { thaal: 100, amount: 120000, label: "100 Thaal", sub: "₹1,20,000 (1.2L)", isAraz: true },
+  { thaal: 50, amount: 60000, label: "50 Thaal", sub: "₹60,000 (60k)", isAraz: true },
+  { thaal: 40, amount: 48000, label: "40 Thaal", sub: "₹48,000 (48k)", isAraz: true },
+  { thaal: 30, amount: 36000, label: "30 Thaal", sub: "₹36,000 (36k)", isAraz: true },
+  { thaal: 20, amount: 24000, label: "20 Thaal", sub: "₹24,000 (24k)", isAraz: true },
+  { thaal: 10, amount: 12000, label: "10 Thaal", sub: "₹12,000 (12k)", isAraz: true },
+  { thaal: 9, amount: 10800, label: "9 Thaal", sub: "₹10,800 (10.8k)", isAraz: false },
+  { thaal: 8, amount: 9600, label: "8 Thaal", sub: "₹9,600 (9.6k)", isAraz: false },
+  { thaal: 7, amount: 8400, label: "7 Thaal", sub: "₹8,400 (8.4k)", isAraz: false },
+  { thaal: 6, amount: 7200, label: "6 Thaal", sub: "₹7,200 (7.2k)", isAraz: false },
+  { thaal: 5, amount: 6000, label: "5 Thaal", sub: "₹6,000 (6k)", isAraz: false },
+  { thaal: 4, amount: 4800, label: "4 Thaal", sub: "₹4,800 (4.8k)", isAraz: false },
+  { thaal: 3, amount: 3600, label: "3 Thaal", sub: "₹3,600 (3.6k)", isAraz: false },
+  { thaal: 2, amount: 2400, label: "2 Thaal", sub: "₹2,400 (2.4k)", isAraz: false },
+  { thaal: 1, amount: 1200, label: "1 Thaal", sub: "₹1,200 (1.2k)", isAraz: false },
+];
 
 export default function RegisterPage() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -87,7 +107,7 @@ export default function RegisterPage() {
 
   // Niyaz & Contribution State
   const [niyazJaman, setNiyazJaman] = useState("Yes, Jami ne Jaisu");
-  const [niyazContribution, setNiyazContribution] = useState("7200");
+  const [niyazContribution, setNiyazContribution] = useState("240000");
 
   // Family Members State (for registering)
   const [members, setMembers] = useState<Member[]>([]);
@@ -877,29 +897,38 @@ export default function RegisterPage() {
           <p className="font-semibold text-gold-700">
             Aap sagla ne 16mi tareekh waaz mubarak ni talaqqi karwa waaste ane te baad salawaat na niyaz nu Aqa Maula TUS taraf si izan araz karye chhe.
           </p>
-          <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-900 font-bold flex items-center gap-2">
-            <Info className="w-4 h-4 text-amber-700 shrink-0" />
-            <span>Enter any family member's ITS ID. If your family registered for the previous event, all your family members will be pre-filled automatically!</span>
+          <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900 font-bold flex items-start gap-2.5">
+            <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+            <span className="leading-relaxed">Enter any family member's ITS ID. If your family registered for the previous event, all your family members will be pre-filled automatically!</span>
           </div>
         </div>
       </div>
 
       {/* Progress Steps Header (shown when registering) */}
       {itsChecked && regMode !== "CURRENT_EVENT" && (
-        <div className="flex items-center justify-between bg-white rounded-2xl p-4 border border-cream-300 premium-card text-xs font-bold">
-          <div className={`flex items-center gap-1.5 ${step === 1 ? "text-navy-950 font-black" : "text-slate-400"}`}>
-            <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${step === 1 ? "bg-navy-900 text-white" : "bg-cream-200 text-navy-900"}`}>1</div>
-            <span>HOF Details</span>
+        <div className="flex items-center justify-between bg-white rounded-2xl px-3 py-2.5 sm:p-4 border border-cream-300 premium-card text-xs font-bold">
+          <div className={`flex items-center gap-1.5 shrink-0 ${step === 1 ? "text-navy-950 font-black" : "text-slate-400"}`}>
+            <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full shrink-0 flex items-center justify-center text-[10px] sm:text-xs font-bold ${step === 1 ? "bg-navy-900 text-white shadow-sm" : "bg-cream-200 text-navy-900"}`}>1</div>
+            <span className="text-[11px] sm:text-xs">
+              <span className="sm:hidden">HOF</span>
+              <span className="hidden sm:inline">HOF Details</span>
+            </span>
           </div>
-          <div className="w-8 h-[2px] bg-cream-300"></div>
-          <div className={`flex items-center gap-1.5 ${step === 2 ? "text-navy-950 font-black" : "text-slate-400"}`}>
-            <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${step === 2 ? "bg-navy-900 text-white" : "bg-cream-200 text-navy-900"}`}>2</div>
-            <span>Family Members</span>
+          <div className="flex-1 h-[2px] min-w-[12px] bg-cream-300 mx-2 sm:mx-3"></div>
+          <div className={`flex items-center gap-1.5 shrink-0 ${step === 2 ? "text-navy-950 font-black" : "text-slate-400"}`}>
+            <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full shrink-0 flex items-center justify-center text-[10px] sm:text-xs font-bold ${step === 2 ? "bg-navy-900 text-white shadow-sm" : "bg-cream-200 text-navy-900"}`}>2</div>
+            <span className="text-[11px] sm:text-xs">
+              <span className="sm:hidden">Members</span>
+              <span className="hidden sm:inline">Family Members</span>
+            </span>
           </div>
-          <div className="w-8 h-[2px] bg-cream-300"></div>
-          <div className={`flex items-center gap-1.5 ${step === 3 ? "text-navy-950 font-black" : "text-slate-400"}`}>
-            <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${step === 3 ? "bg-navy-900 text-white" : "bg-cream-200 text-navy-900"}`}>3</div>
-            <span>Review & Niyaz</span>
+          <div className="flex-1 h-[2px] min-w-[12px] bg-cream-300 mx-2 sm:mx-3"></div>
+          <div className={`flex items-center gap-1.5 shrink-0 ${step === 3 ? "text-navy-950 font-black" : "text-slate-400"}`}>
+            <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full shrink-0 flex items-center justify-center text-[10px] sm:text-xs font-bold ${step === 3 ? "bg-navy-900 text-white shadow-sm" : "bg-cream-200 text-navy-900"}`}>3</div>
+            <span className="text-[11px] sm:text-xs">
+              <span className="sm:hidden">Niyaz</span>
+              <span className="hidden sm:inline">Review & Niyaz</span>
+            </span>
           </div>
         </div>
       )}
@@ -913,9 +942,9 @@ export default function RegisterPage() {
       )}
 
       {actionSuccessMsg && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-300 flex items-center gap-3 text-xs text-emerald-950 font-bold animate-fade-in">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-          <span>{actionSuccessMsg}</span>
+        <div className="p-3.5 sm:p-4 rounded-xl bg-emerald-50 border border-emerald-300 flex items-start gap-2.5 text-xs text-emerald-950 font-bold animate-fade-in">
+          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+          <span className="leading-relaxed">{actionSuccessMsg}</span>
         </div>
       )}
 
@@ -1303,10 +1332,10 @@ export default function RegisterPage() {
 
               <button
                 type="submit"
-                className="w-full mt-4 py-3 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-black text-base transition shadow-md flex items-center justify-center gap-2 border border-gold-400/40"
+                className="w-full mt-4 h-12 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-black text-sm sm:text-base transition shadow-md flex items-center justify-center gap-2 border border-gold-400/40"
               >
-                <span>Continue to Family Members ({members.length + 1} Total)</span>
-                <ArrowRight className="w-5 h-5 text-white" />
+                <span>Continue to Members ({members.length + 1})</span>
+                <ArrowRight className="w-5 h-5 text-white shrink-0" />
               </button>
             </form>
           )}
@@ -1415,22 +1444,22 @@ export default function RegisterPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex items-stretch gap-2 sm:gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="px-4 py-3 rounded-xl border border-cream-300 bg-white text-navy-900 font-bold text-sm hover:bg-cream-100 transition flex items-center gap-1"
+                  className="px-3.5 sm:px-4 h-12 rounded-xl border border-cream-300 bg-white text-navy-900 font-bold text-xs sm:text-sm hover:bg-cream-100 transition flex items-center justify-center gap-1 shrink-0"
                 >
-                  <ChevronLeft className="w-4 h-4" />
-                  <span>Edit HOF Details</span>
+                  <ChevronLeft className="w-4 h-4 shrink-0" />
+                  <span>Back</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="flex-1 py-3 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-black text-sm transition shadow-md flex items-center justify-center gap-2 border border-gold-400/40"
+                  className="flex-1 h-12 px-3 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-black text-xs sm:text-sm transition shadow-md flex items-center justify-center gap-1.5 sm:gap-2 border border-gold-400/40 min-w-0"
                 >
-                  <span>Continue to Niyaz & Confirm ({members.length + 1} Members)</span>
-                  <ArrowRight className="w-4 h-4 text-white" />
+                  <span className="whitespace-nowrap">Continue to Niyaz ({members.length + 1})</span>
+                  <ArrowRight className="w-4 h-4 text-white shrink-0" />
                 </button>
               </div>
             </div>
@@ -1501,26 +1530,45 @@ export default function RegisterPage() {
                     ( Imkaan hoi to Niche aapeli unit si shamil thaiye ane ehni raqam waaz na din Bhaisaheb or Jamaat member na Nazdeek Adaa kariye )
                   </p>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
-                    {["7200", "14000", "21000", "53000", "121000", "Je Imkaan Thase"].map((unit) => (
-                      <button
-                        key={unit}
-                        type="button"
-                        onClick={() => setNiyazContribution(unit)}
-                        className={`p-3 rounded-xl border text-xs font-bold transition text-center ${
-                          niyazContribution === unit
-                            ? "bg-gold-600 text-white border-gold-500 shadow-md"
-                            : "bg-white text-navy-950 border-cream-300 hover:border-gold-500"
-                        }`}
+                  {/* Contribution Dropdown */}
+                  <div className="pt-1">
+                    <div className="relative">
+                      <select
+                        value={niyazContribution}
+                        onChange={(e) => setNiyazContribution(e.target.value)}
+                        className="w-full px-4 py-3.5 pr-11 rounded-2xl border-2 border-cream-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/40 bg-white text-navy-950 font-bold text-sm sm:text-base appearance-none shadow-sm transition cursor-pointer"
                       >
-                        <span>
-                          {unit === "Je Imkaan Thase"
-                            ? unit
-                            : `₹${Number(unit).toLocaleString("en-IN")}`}
-                        </span>
-                      </button>
-                    ))}
+                        {THAAL_OPTIONS.map((opt) => (
+                          <option key={opt.thaal} value={String(opt.amount)}>
+                            {opt.label} — ₹{opt.amount.toLocaleString("en-IN")}{opt.isAraz ? " ✨ (Dua Araz)" : ""}
+                          </option>
+                        ))}
+                        <option value="Je Imkaan Thase">
+                          ✨ Je Imkaan Thase (Voluntary / Any Amount)
+                        </option>
+                      </select>
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gold-600">
+                        <ChevronDown className="w-5 h-5 shrink-0" />
+                      </div>
+                    </div>
                   </div>
+
+                  {/* Dynamic Alert for 10 Thaal and Above (>= 12,000) */}
+                  {Number(niyazContribution) >= 12000 && (
+                    <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-50 via-gold-50 to-amber-100/70 border-2 border-amber-300 shadow-md space-y-2 text-left animate-fade-in">
+                      <div className="flex items-center gap-2">
+                        <span className="p-1 rounded-lg bg-amber-500 text-white">
+                          <Sparkles className="w-4 h-4" />
+                        </span>
+                        <span className="font-black text-xs sm:text-sm text-amber-950">
+                          Hazrat Imamiyah ma Dua ni Araz (10 Thaal & Above)
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-[13px] text-amber-950 font-bold leading-relaxed">
+                        Hazrat Imamiyah ma aapna naam saathe fakhir raqam ni araz thaase, toh Amil Saheb na nazdeek adaa kare. Dua ni araz thase Insha Allah.
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 {/* Niyaz e Hussain Payment QR Code Card */}
@@ -1545,33 +1593,43 @@ export default function RegisterPage() {
                     <span className="text-slate-600">Mauze & Transport:</span>
                     <span className="font-bold text-navy-950">{mauze === "Other" ? mauzeOther : mauze} · {transportMode}</span>
                   </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-600">Niyaz Contribution:</span>
+                    <span className="font-black text-gold-700">
+                      {niyazContribution === "Je Imkaan Thase"
+                        ? "Je Imkaan Thase"
+                        : THAAL_OPTIONS.find((t) => String(t.amount) === niyazContribution)
+                        ? `${THAAL_OPTIONS.find((t) => String(t.amount) === niyazContribution)?.label} (₹${Number(niyazContribution).toLocaleString("en-IN")})`
+                        : `₹${Number(niyazContribution).toLocaleString("en-IN")}`}
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex items-stretch gap-2 sm:gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="px-4 py-3 rounded-xl border border-cream-300 bg-white text-navy-900 font-bold text-sm hover:bg-cream-100 transition flex items-center gap-1"
+                  className="px-3.5 sm:px-4 h-12 rounded-xl border border-cream-300 bg-white text-navy-900 font-bold text-xs sm:text-sm hover:bg-cream-100 transition flex items-center justify-center gap-1 shrink-0"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-4 h-4 shrink-0" />
                   <span>Back</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleFinalSubmit}
                   disabled={submitting}
-                  className="flex-1 py-3 rounded-xl bg-gold-600 hover:bg-gold-700 disabled:opacity-70 text-white font-black text-sm transition shadow-md flex items-center justify-center gap-2 border border-gold-400/40"
+                  className="flex-1 h-12 px-3 rounded-xl bg-gold-600 hover:bg-gold-700 disabled:opacity-70 text-white font-black text-xs sm:text-sm transition shadow-md flex items-center justify-center gap-1.5 sm:gap-2 border border-gold-400/40 min-w-0"
                 >
                   {submitting ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-white" />
-                      <span>Submitting Registration...</span>
+                      <Loader2 className="w-4 h-4 animate-spin text-white shrink-0" />
+                      <span className="truncate">Submitting...</span>
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="w-4 h-4 text-white" />
-                      <span>Confirm & Register for Zikrah Waaz Majlis 1448H</span>
+                      <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
+                      <span className="whitespace-nowrap">Confirm & Register</span>
                     </>
                   )}
                 </button>
