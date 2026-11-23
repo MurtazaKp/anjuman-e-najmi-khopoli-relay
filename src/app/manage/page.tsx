@@ -583,19 +583,19 @@ function ManagePageContent() {
                     type="button"
                     onClick={() => handleExecuteCancel(cancellingMember.itsId, false)}
                     disabled={modalLoading}
-                    className="w-full py-3 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow"
+                    className="w-full py-3 px-3.5 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow active:scale-[0.99]"
                   >
-                    {modalLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Crown className="w-4 h-4" />}
-                    <span>Cancel {cancellingMember.name} (Make {nextInLineHof.name} HOF)</span>
+                    {modalLoading ? <Loader2 className="w-4 h-4 animate-spin shrink-0" /> : <Crown className="w-4 h-4 shrink-0 text-amber-200" />}
+                    <span className="leading-tight text-center">Cancel HOF (Make {nextInLineHof.name} HOF)</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleExecuteCancel(cancellingMember.itsId, true)}
                     disabled={modalLoading}
-                    className="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition flex items-center justify-center gap-1 shadow-sm"
+                    className="w-full py-2.5 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-sm"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-4 h-4 shrink-0" />
                     <span>Cancel Entire Family Registration</span>
                   </button>
                 </>

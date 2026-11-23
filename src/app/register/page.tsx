@@ -1830,19 +1830,19 @@ export default function RegisterPage() {
                     type="button"
                     onClick={() => handleExecuteCancelCurrentFamily(cancellingHofMember.itsId, false)}
                     disabled={submitting}
-                    className="w-full py-3 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow"
+                    className="w-full py-3 px-3.5 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow active:scale-[0.99]"
                   >
-                    {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
-                    <span>Cancel {cancellingHofMember.name} (Promote Next Member)</span>
+                    {submitting ? <Loader2 className="w-4 h-4 animate-spin shrink-0" /> : null}
+                    <span className="leading-tight text-center">Cancel HOF (Promote Next Member)</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleExecuteCancelCurrentFamily(cancellingHofMember.itsId, true)}
                     disabled={submitting}
-                    className="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition flex items-center justify-center gap-1 shadow-sm"
+                    className="w-full py-2.5 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-sm"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-4 h-4 shrink-0" />
                     <span>Cancel Entire Family Registration</span>
                   </button>
                 </>
