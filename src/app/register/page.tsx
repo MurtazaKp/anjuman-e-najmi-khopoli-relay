@@ -48,7 +48,7 @@ const parseGenderType = (val: string): { gender: "Male" | "Female"; type: "Adult
   return { gender: "Male", type: "Adult" };
 };
 
-export const THAAL_OPTIONS = [
+const THAAL_OPTIONS = [
   { thaal: 200, amount: 240000, label: "200 Thaal", sub: "₹2,40,000 (2.4L)", isAraz: true },
   { thaal: 100, amount: 120000, label: "100 Thaal", sub: "₹1,20,000 (1.2L)", isAraz: true },
   { thaal: 50, amount: 60000, label: "50 Thaal", sub: "₹60,000 (60k)", isAraz: true },
