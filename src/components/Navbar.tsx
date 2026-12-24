@@ -10,6 +10,7 @@ import {
   X,
   Settings2,
 } from "lucide-react";
+import { SHOW_PREPARATION_FALLBACK } from "@/lib/siteConfig";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -51,7 +52,8 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-2 text-xs sm:text-sm font-bold shrink-0">
+        {!SHOW_PREPARATION_FALLBACK && (
+          <nav className="hidden md:flex items-center gap-2 text-xs sm:text-sm font-bold shrink-0">
           <Link
             href="/"
             className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 ${
@@ -80,9 +82,11 @@ export default function Navbar() {
             <span>Register</span>
           </Link>
         </nav>
+        )}
 
         {/* Mobile Actions: Compact Register Button + Hamburger Menu */}
-        <div className="flex md:hidden items-center gap-1.5 shrink-0">
+        {!SHOW_PREPARATION_FALLBACK && (
+          <div className="flex md:hidden items-center gap-1.5 shrink-0">
           <Link
             href="/register"
             onClick={closeMobileMenu}
@@ -101,10 +105,11 @@ export default function Navbar() {
             {mobileMenuOpen ? <X className="w-4 h-4 text-amber-300" /> : <Menu className="w-4 h-4 text-gold-400" />}
           </button>
         </div>
+        )}
       </div>
 
       {/* Mobile Drawer */}
-      {mobileMenuOpen && (
+      {!SHOW_PREPARATION_FALLBACK && mobileMenuOpen && (
         <div className="md:hidden bg-navy-950 border-t border-gold-600/40 p-4 space-y-2 animate-fade-in shadow-2xl">
           {navLinks.map((link) => {
             const Icon = link.icon;

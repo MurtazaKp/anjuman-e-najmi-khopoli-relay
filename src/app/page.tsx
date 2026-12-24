@@ -20,6 +20,8 @@ import {
   MessageCircle
 } from "lucide-react";
 import DigitalQrCard from "@/components/DigitalQrCard";
+import RelayPrepFallback from "@/components/RelayPrepFallback";
+import { SHOW_PREPARATION_FALLBACK } from "@/lib/siteConfig";
 
 export default function EventHomepage() {
   const [event, setEvent] = useState<any>(null);
@@ -29,6 +31,10 @@ export default function EventHomepage() {
   const [searchError, setSearchError] = useState("");
 
   useEffect(() => {
+    if (SHOW_PREPARATION_FALLBACK) {
+      setLoading(false);
+      return;
+    }
     let isMounted = true;
     fetch(`/api/events/active?t=${Date.now()}`, { cache: "no-store" })
       .then((res) => res.json())
@@ -64,6 +70,10 @@ export default function EventHomepage() {
 
     window.location.href = `/passes/${cleanToken}`;
   };
+
+  if (SHOW_PREPARATION_FALLBACK) {
+    return <RelayPrepFallback />;
+  }
 
   if (loading) {
     return (
